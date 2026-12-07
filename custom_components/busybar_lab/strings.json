@@ -80,6 +80,16 @@
           "name": "Icon mode",
           "description": "How the icon edges are drawn."
         }
+      },
+      "sections": {
+        "appearance": {
+          "name": "Appearance",
+          "description": "Colors and font."
+        },
+        "advanced": {
+          "name": "Advanced",
+          "description": "Sound, duration, priority and icon rendering."
+        }
       }
     },
     "clear": {

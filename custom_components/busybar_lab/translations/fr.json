@@ -80,6 +80,16 @@
           "name": "Mode d'icône",
           "description": "Façon de dessiner les bords de l'icône."
         }
+      },
+      "sections": {
+        "appearance": {
+          "name": "Apparence",
+          "description": "Couleurs et police."
+        },
+        "advanced": {
+          "name": "Avancé",
+          "description": "Son, durée, priorité et rendu de l'icône."
+        }
       }
     },
     "clear": {

@@ -14,6 +14,8 @@ from busylib.features.notification import StockIcon
 from homeassistant.config_entries import SOURCE_USER
 from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
+from homeassistant.helpers.service import _load_services_file
+from homeassistant.loader import async_get_integration
 
 DOMAIN = "busybar_lab"
 
@@ -76,6 +78,12 @@ async def test_flow_and_actions(
         states = hass.states.async_entity_ids("notify")
         assert states == ["notify.bureau_lab"], states
         entity_id = states[0]
+
+        integration = await async_get_integration(hass, DOMAIN)
+        services = await hass.async_add_executor_job(_load_services_file, integration)
+        fields = services["send_message"]["fields"]
+        assert list(fields) == ["message", "title", "icon", "appearance", "advanced"]
+        assert "led_color" in fields["appearance"]["fields"]
 
         await hass.services.async_call(
             "notify",
