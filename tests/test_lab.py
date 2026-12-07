@@ -69,7 +69,7 @@ async def test_flow_and_actions(
         assert notify.await_args.kwargs["line_2"] == "Terminee"  # accents stripped
         assert notify.await_args.kwargs["icon"] is None
         assert notify.await_args.kwargs["line_1_font"] == "small"
-        assert notify.await_args.kwargs["line_2_font"] == "bold"
+        assert notify.await_args.kwargs["line_2_font"] == "condensed"
         assert notify.await_args.kwargs["line_1_color"] == (158, 158, 158)
 
         await hass.services.async_call(
@@ -87,7 +87,7 @@ async def test_flow_and_actions(
         kwargs = notify.await_args.kwargs
         assert kwargs["icon"] == "home_assistant_lab/door-open_ff9800_blend"
         assert kwargs["priority"] == 91
-        assert kwargs["line_1_font"] == "bold"
+        assert kwargs["line_1_font"] == "condensed"
         assert kwargs["line_2_font"] is None
         app, filename, png = client.assets_upload.await_args.args
         assert (app, filename) == ("home_assistant_lab", "door-open_ff9800_blend.png")

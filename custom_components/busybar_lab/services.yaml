@@ -24,7 +24,7 @@ send_message:
         color_rgb:
     font:
       required: false
-      default: bold
+      default: condensed
       selector:
         select:
           options:

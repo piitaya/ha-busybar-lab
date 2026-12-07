@@ -28,6 +28,6 @@ ICON_MODES = ["alpha", "blend"]
 # Title stays small and dimmed, the message gets the larger font.
 TITLE_FONT = "small"
 TITLE_COLOR = (158, 158, 158)
-MESSAGE_FONT = "bold"
+MESSAGE_FONT = "condensed"
 FONTS = ["tiny", "small", "normal", "condensed", "bold", "large", "extra_large"]
 SOUNDS = ["event", "reminder", "volume"]
