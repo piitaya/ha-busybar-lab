@@ -35,6 +35,7 @@ send_message:
             - bold
             - large
             - extra_large
+          translation_key: font
     text_color:
       required: false
       selector:
@@ -56,6 +57,7 @@ send_message:
             - event
             - reminder
             - volume
+          translation_key: sound
     duration:
       required: false
       selector:
@@ -78,6 +80,7 @@ send_message:
           options:
             - alpha
             - blend
+          translation_key: icon_mode
 
 clear:
   target: *target

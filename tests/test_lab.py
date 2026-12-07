@@ -23,9 +23,13 @@ def client() -> MagicMock:
     mock.__aexit__ = AsyncMock(return_value=None)
     mock.aclose = AsyncMock()
     mock.access = AsyncMock(return_value=SimpleNamespace(mode="enabled"))
-    mock.status_device = AsyncMock(return_value=SimpleNamespace(usb_mac="AA:BB:CC:DD:EE:FF"))
+    mock.status_device = AsyncMock(
+        return_value=SimpleNamespace(usb_mac="AA:BB:CC:DD:EE:FF")
+    )
     mock.name = AsyncMock(return_value=SimpleNamespace(name="Bureau", value=None))
-    mock.access_token_mint = AsyncMock(return_value=SimpleNamespace(token="abcdef123456"))
+    mock.access_token_mint = AsyncMock(
+        return_value=SimpleNamespace(token="abcdef123456")
+    )
     mock.access_tokens_revoke = AsyncMock()
     mock.status = AsyncMock(
         return_value=SimpleNamespace(
@@ -43,10 +47,17 @@ async def test_flow_and_actions(
 ) -> None:
     with (
         patch("custom_components.busybar_lab.create_client", return_value=client),
-        patch("custom_components.busybar_lab.config_flow.create_client", return_value=client),
-        patch("custom_components.busybar_lab.notify.notification.notify", new=AsyncMock()) as notify,
+        patch(
+            "custom_components.busybar_lab.config_flow.create_client",
+            return_value=client,
+        ),
+        patch(
+            "custom_components.busybar_lab.notify.notification.notify", new=AsyncMock()
+        ) as notify,
     ):
-        result = await hass.config_entries.flow.async_init(DOMAIN, context={"source": SOURCE_USER})
+        result = await hass.config_entries.flow.async_init(
+            DOMAIN, context={"source": SOURCE_USER}
+        )
         assert result["type"] is FlowResultType.FORM
         result = await hass.config_entries.flow.async_configure(
             result["flow_id"], {"host": "10.0.0.5"}
@@ -61,7 +72,8 @@ async def test_flow_and_actions(
         entity_id = states[0]
 
         await hass.services.async_call(
-            "notify", "send_message",
+            "notify",
+            "send_message",
             {"entity_id": entity_id, "title": "Lessive", "message": "Terminée"},
             blocking=True,
         )
@@ -73,7 +85,8 @@ async def test_flow_and_actions(
         assert notify.await_args.kwargs["line_1_color"] == (158, 158, 158)
 
         await hass.services.async_call(
-            DOMAIN, "send_message",
+            DOMAIN,
+            "send_message",
             {
                 "entity_id": entity_id,
                 "message": "Porte ouverte",
@@ -95,23 +108,37 @@ async def test_flow_and_actions(
 
         # Same icon again: no second upload.
         await hass.services.async_call(
-            DOMAIN, "send_message",
-            {"entity_id": entity_id, "message": "Encore", "icon": "mdi:door-open",
-             "icon_color": [255, 152, 0], "icon_mode": "blend"},
+            DOMAIN,
+            "send_message",
+            {
+                "entity_id": entity_id,
+                "message": "Encore",
+                "icon": "mdi:door-open",
+                "icon_color": [255, 152, 0],
+                "icon_mode": "blend",
+            },
             blocking=True,
         )
         assert client.assets_upload.await_count == 1
 
-        await hass.services.async_call(DOMAIN, "clear", {"entity_id": entity_id}, blocking=True)
-        client.display_clear.assert_awaited_once_with(application_name="home_assistant_lab")
+        await hass.services.async_call(
+            DOMAIN, "clear", {"entity_id": entity_id}, blocking=True
+        )
+        client.display_clear.assert_awaited_once_with(
+            application_name="home_assistant_lab"
+        )
 
         from homeassistant.exceptions import ServiceValidationError
-        with pytest.raises(ServiceValidationError):
+
+        with pytest.raises(ServiceValidationError) as exc:
             await hass.services.async_call(
-                DOMAIN, "send_message",
+                DOMAIN,
+                "send_message",
                 {"entity_id": entity_id, "message": "x", "icon": "mdi:does-not-exist"},
                 blocking=True,
             )
+        assert exc.value.translation_key == "unknown_icon"
+        assert str(exc.value) == "Unknown icon mdi:does-not-exist"
 
         entry = hass.config_entries.async_entries(DOMAIN)[0]
         await hass.config_entries.async_remove(entry.entry_id)

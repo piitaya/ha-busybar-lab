@@ -82,5 +82,48 @@
       "name": "Effacer",
       "description": "Retire ce que cette intégration a affiché sur la barre."
     }
+  },
+  "selector": {
+    "font": {
+      "options": {
+        "tiny": "Minuscule",
+        "small": "Petite",
+        "normal": "Normale",
+        "condensed": "Condensée",
+        "bold": "Grasse",
+        "large": "Grande",
+        "extra_large": "Très grande"
+      }
+    },
+    "sound": {
+      "options": {
+        "event": "Événement",
+        "reminder": "Rappel",
+        "volume": "Changement de volume"
+      }
+    },
+    "icon_mode": {
+      "options": {
+        "alpha": "Bords transparents (alpha)",
+        "blend": "Bords mélangés au noir (blend)"
+      }
+    }
+  },
+  "exceptions": {
+    "unknown_icon": {
+      "message": "Icône inconnue : {icon}"
+    },
+    "icon_upload_failed": {
+      "message": "Impossible d'envoyer l'icône à la barre : {error}"
+    },
+    "invalid_notification": {
+      "message": "La barre ne peut pas afficher cette notification : {error}"
+    },
+    "notify_failed": {
+      "message": "La barre a refusé la notification : {error}"
+    },
+    "clear_failed": {
+      "message": "Impossible d'effacer l'affichage : {error}"
+    }
   }
 }

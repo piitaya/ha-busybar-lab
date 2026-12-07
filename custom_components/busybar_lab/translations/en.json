@@ -82,5 +82,48 @@
       "name": "Clear",
       "description": "Removes what this integration drew on the bar."
     }
+  },
+  "selector": {
+    "font": {
+      "options": {
+        "tiny": "Tiny",
+        "small": "Small",
+        "normal": "Normal",
+        "condensed": "Condensed",
+        "bold": "Bold",
+        "large": "Large",
+        "extra_large": "Extra large"
+      }
+    },
+    "sound": {
+      "options": {
+        "event": "Event",
+        "reminder": "Reminder",
+        "volume": "Volume change"
+      }
+    },
+    "icon_mode": {
+      "options": {
+        "alpha": "Transparent edges (alpha)",
+        "blend": "Edges mixed with black (blend)"
+      }
+    }
+  },
+  "exceptions": {
+    "unknown_icon": {
+      "message": "Unknown icon {icon}"
+    },
+    "icon_upload_failed": {
+      "message": "Could not upload the icon to the bar: {error}"
+    },
+    "invalid_notification": {
+      "message": "The bar cannot show this notification: {error}"
+    },
+    "notify_failed": {
+      "message": "The bar refused the notification: {error}"
+    },
+    "clear_failed": {
+      "message": "Could not clear the display: {error}"
+    }
   }
 }

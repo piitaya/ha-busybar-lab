@@ -108,10 +108,16 @@ class BusyBarLabNotify(NotifyEntity):
                 application_name=APPLICATION_NAME,
             )
         except ValueError as err:
-            raise ServiceValidationError(str(err)) from err
+            raise ServiceValidationError(
+                translation_domain=DOMAIN,
+                translation_key="invalid_notification",
+                translation_placeholders={"error": str(err)},
+            ) from err
         except BusyBarError as err:
             raise HomeAssistantError(
-                f"BUSY Bar refused the notification: {err}"
+                translation_domain=DOMAIN,
+                translation_key="notify_failed",
+                translation_placeholders={"error": str(err)},
             ) from err
 
     async def async_clear(self) -> None:
@@ -119,7 +125,11 @@ class BusyBarLabNotify(NotifyEntity):
         try:
             await self._data.client.display_clear(application_name=APPLICATION_NAME)
         except BusyBarError as err:
-            raise HomeAssistantError(f"Cannot clear the display: {err}") from err
+            raise HomeAssistantError(
+                translation_domain=DOMAIN,
+                translation_key="clear_failed",
+                translation_placeholders={"error": str(err)},
+            ) from err
 
     async def _async_ensure_icon(self, icon: str, color: RGB, mode: str) -> str:
         """Render and upload the icon once, return the name the bar resolves."""
@@ -132,13 +142,21 @@ class BusyBarLabNotify(NotifyEntity):
                         _render, icon, color, mode
                     )
                 except KeyError as err:
-                    raise ServiceValidationError(f"Unknown icon {icon}") from err
+                    raise ServiceValidationError(
+                        translation_domain=DOMAIN,
+                        translation_key="unknown_icon",
+                        translation_placeholders={"icon": icon},
+                    ) from err
                 try:
                     await self._data.client.assets_upload(
                         APPLICATION_NAME, f"{stem}.png", png
                     )
                 except BusyBarError as err:
-                    raise HomeAssistantError(f"Icon upload failed: {err}") from err
+                    raise HomeAssistantError(
+                        translation_domain=DOMAIN,
+                        translation_key="icon_upload_failed",
+                        translation_placeholders={"error": str(err)},
+                    ) from err
                 _LOGGER.debug("Uploaded %s.png (%s bytes)", stem, len(png))
                 self._data.uploaded.add(stem)
         # application/name is the form busylib resolves without ambiguity.
