@@ -1,0 +1,66 @@
+send_message:
+  target: &target
+    entity:
+      domain: notify
+      integration: busybar_lab
+  fields:
+    message:
+      required: true
+      example: Lessive terminée
+      selector:
+        text:
+    title:
+      required: false
+      selector:
+        text:
+    icon:
+      required: false
+      example: mdi:washing-machine
+      selector:
+        icon:
+    icon_color:
+      required: false
+      selector:
+        color_rgb:
+    text_color:
+      required: false
+      selector:
+        color_rgb:
+    background_color:
+      required: false
+      selector:
+        color_rgb:
+    sound:
+      required: false
+      selector:
+        select:
+          custom_value: true
+          options:
+            - event
+            - reminder
+            - volume
+    duration:
+      required: false
+      selector:
+        number:
+          min: 0
+          max: 3600
+          mode: box
+    priority:
+      required: false
+      default: 50
+      selector:
+        number:
+          min: 1
+          max: 100
+    icon_mode:
+      required: false
+      default: alpha
+      selector:
+        select:
+          options:
+            - alpha
+            - blend
+
+clear:
+  target: *target

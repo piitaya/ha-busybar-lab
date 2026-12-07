@@ -1,0 +1,25 @@
+"""Constants for BUSY Bar Lab."""
+
+DOMAIN = "busybar_lab"
+
+# Folder on the bar holding this integration's uploads and drawings.
+APPLICATION_NAME = "home_assistant_lab"
+
+ICON_SIZE = 16
+
+SERVICE_SEND_MESSAGE = "send_message"
+SERVICE_CLEAR = "clear"
+
+ATTR_TITLE = "title"
+ATTR_MESSAGE = "message"
+ATTR_ICON = "icon"
+ATTR_ICON_COLOR = "icon_color"
+ATTR_TEXT_COLOR = "text_color"
+ATTR_BACKGROUND_COLOR = "background_color"
+ATTR_SOUND = "sound"
+ATTR_DURATION = "duration"
+ATTR_PRIORITY = "priority"
+ATTR_ICON_MODE = "icon_mode"
+
+ICON_MODES = ["alpha", "blend"]
+SOUNDS = ["event", "reminder", "volume"]

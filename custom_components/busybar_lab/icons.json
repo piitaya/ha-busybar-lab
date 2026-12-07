@@ -1,0 +1,6 @@
+{
+  "services": {
+    "send_message": { "service": "mdi:message-badge" },
+    "clear": { "service": "mdi:notification-clear-all" }
+  }
+}

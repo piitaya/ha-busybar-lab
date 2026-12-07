@@ -1,0 +1,44 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "description": "Pairs the bar with a dedicated token, separate from the BUSY Bar integration.",
+        "data": { "host": "Host" }
+      },
+      "key": {
+        "description": "The bar requires an API key.",
+        "data": { "api_key": "API key" }
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot reach the bar.",
+      "invalid_auth": "The bar refused the API key."
+    },
+    "abort": {
+      "already_configured": "This bar is already added.",
+      "http_api_disabled": "The HTTP API is disabled on this bar. Enable it in the BUSY app."
+    }
+  },
+  "services": {
+    "send_message": {
+      "name": "Send message",
+      "description": "Shows a message on the bar with an optional MDI icon.",
+      "fields": {
+        "message": { "name": "Message", "description": "Text to show. Goes on line 2 when a title is set." },
+        "title": { "name": "Title", "description": "Optional first line." },
+        "icon": { "name": "Icon", "description": "MDI icon shown on the left, rendered at 16 px." },
+        "icon_color": { "name": "Icon color", "description": "Defaults to white." },
+        "text_color": { "name": "Text color", "description": "Color of both lines." },
+        "background_color": { "name": "Background color", "description": "Needs firmware 24.3.0 or later." },
+        "sound": { "name": "Sound", "description": "Built-in sound name, or any sound file on the bar." },
+        "duration": { "name": "Duration", "description": "Passed as is to the firmware element timeout." },
+        "priority": { "name": "Priority", "description": "1 to 100. Above a running Busy session, use 91 or more." },
+        "icon_mode": { "name": "Icon mode", "description": "alpha: edges in the PNG alpha channel. blend: color mixed with black, fully opaque." }
+      }
+    },
+    "clear": {
+      "name": "Clear",
+      "description": "Removes what this integration drew on the bar."
+    }
+  }
+}

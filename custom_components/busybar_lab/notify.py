@@ -1,0 +1,128 @@
+"""Notify entity for BUSY Bar Lab."""
+
+import logging
+
+from busylib.exceptions import BusyBarError
+from busylib.features import notification
+
+from homeassistant.components.notify import NotifyEntity, NotifyEntityFeature
+from homeassistant.core import HomeAssistant
+from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
+from homeassistant.helpers.device_registry import DeviceInfo
+from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
+
+from . import LabConfigEntry, LabData
+from .const import APPLICATION_NAME, DOMAIN, ICON_SIZE
+from .mdi_render import render_png
+
+_LOGGER = logging.getLogger(__name__)
+PARALLEL_UPDATES = 1
+
+type RGB = tuple[int, int, int]
+
+
+async def async_setup_entry(
+    hass: HomeAssistant,
+    entry: LabConfigEntry,
+    async_add_entities: AddConfigEntryEntitiesCallback,
+) -> None:
+    """Add the notify entity."""
+    async_add_entities([BusyBarLabNotify(entry)])
+
+
+class BusyBarLabNotify(NotifyEntity):
+    """Show messages on the bar's front display."""
+
+    _attr_has_entity_name = True
+    _attr_name = None
+    _attr_supported_features = NotifyEntityFeature.TITLE
+
+    def __init__(self, entry: LabConfigEntry) -> None:
+        """Initialize."""
+        self._data: LabData = entry.runtime_data
+        self._attr_unique_id = f"{entry.unique_id}_notify"
+        self._attr_device_info = DeviceInfo(
+            identifiers={(DOMAIN, str(entry.unique_id))},
+            name=f"{entry.title} (lab)",
+            manufacturer="Flipper FZCO",
+            model="BUSY Bar",
+            serial_number=self._data.serial_number,
+            sw_version=self._data.firmware,
+        )
+
+    async def async_send_message(self, message: str, title: str | None = None) -> None:
+        """Plain notify: title on line 1 and message on line 2, or message alone."""
+        await self.async_show(message=message, title=title)
+
+    async def async_show(
+        self,
+        message: str,
+        title: str | None = None,
+        icon: str | None = None,
+        icon_color: RGB = (255, 255, 255),
+        text_color: RGB | None = None,
+        background_color: RGB | None = None,
+        sound: str | None = None,
+        duration: int | None = None,
+        priority: int = notification.PRIORITY_DEFAULT,
+        icon_mode: str = "alpha",
+    ) -> None:
+        """Draw a notification, uploading the icon first if needed."""
+        line_1, line_2 = (title, message) if title else (message, None)
+        icon_ref = (
+            await self._async_ensure_icon(icon, icon_color, icon_mode) if icon else None
+        )
+        try:
+            await notification.notify(
+                self._data.client,
+                line_1,
+                line_2=line_2,
+                icon=icon_ref,
+                line_1_color=text_color,
+                line_2_color=text_color,
+                background_color=background_color,
+                sound=sound,
+                duration=duration,
+                priority=priority,
+                application_name=APPLICATION_NAME,
+            )
+        except ValueError as err:
+            raise ServiceValidationError(str(err)) from err
+        except BusyBarError as err:
+            raise HomeAssistantError(
+                f"BUSY Bar refused the notification: {err}"
+            ) from err
+
+    async def async_clear(self) -> None:
+        """Remove what this integration drew."""
+        try:
+            await self._data.client.display_clear(application_name=APPLICATION_NAME)
+        except BusyBarError as err:
+            raise HomeAssistantError(f"Cannot clear the display: {err}") from err
+
+    async def _async_ensure_icon(self, icon: str, color: RGB, mode: str) -> str:
+        """Render and upload the icon once, return the name the bar resolves."""
+        name = icon.removeprefix("mdi:")
+        stem = f"{name}_{color[0]:02x}{color[1]:02x}{color[2]:02x}_{mode}"
+        async with self._data.lock:
+            if stem not in self._data.uploaded:
+                try:
+                    png = await self.hass.async_add_executor_job(
+                        _render, icon, color, mode
+                    )
+                except KeyError as err:
+                    raise ServiceValidationError(f"Unknown icon {icon}") from err
+                try:
+                    await self._data.client.assets_upload(
+                        APPLICATION_NAME, f"{stem}.png", png
+                    )
+                except BusyBarError as err:
+                    raise HomeAssistantError(f"Icon upload failed: {err}") from err
+                _LOGGER.debug("Uploaded %s.png (%s bytes)", stem, len(png))
+                self._data.uploaded.add(stem)
+        # application/name is the form busylib resolves without ambiguity.
+        return f"{APPLICATION_NAME}/{stem}"
+
+
+def _render(icon: str, color: RGB, mode: str) -> bytes:
+    return render_png(icon, color, size=ICON_SIZE, mode=mode)

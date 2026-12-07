@@ -1,0 +1,14 @@
+{
+  "domain": "busybar_lab",
+  "name": "BUSY Bar Lab",
+  "codeowners": ["@piitaya"],
+  "config_flow": true,
+  "dependencies": [],
+  "documentation": "https://github.com/piitaya/ha-busybar-lab",
+  "issue_tracker": "https://github.com/piitaya/ha-busybar-lab/issues",
+  "integration_type": "device",
+  "iot_class": "local_push",
+  "loggers": ["busylib"],
+  "requirements": ["busylib[aiohttp]==2.6.1"],
+  "version": "0.1.0"
+}
