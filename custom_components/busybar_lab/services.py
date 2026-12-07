@@ -42,7 +42,7 @@ SEND_MESSAGE_SCHEMA = cv.make_entity_service_schema(
         probatio.Optional(ATTR_BACKGROUND_COLOR): RGB_COLOR,
         probatio.Optional(ATTR_SOUND): cv.string,
         probatio.Optional(ATTR_DURATION): probatio.All(
-            probatio.Coerce(int), probatio.Range(min=0)
+            probatio.Coerce(int), probatio.Range(min=1, max=3600)
         ),
         probatio.Optional(ATTR_PRIORITY): probatio.All(
             probatio.Coerce(int), probatio.Range(min=1, max=100)

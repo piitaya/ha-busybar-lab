@@ -62,9 +62,10 @@ send_message:
       required: false
       selector:
         number:
-          min: 0
+          min: 1
           max: 3600
           mode: box
+          unit_of_measurement: s
     priority:
       required: false
       default: 50
