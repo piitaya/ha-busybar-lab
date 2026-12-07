@@ -60,6 +60,10 @@
           "name": "Couleur de fond",
           "description": "Couleur derrière le texte et l'icône."
         },
+        "led_color": {
+          "name": "Couleur de la LED",
+          "description": "Couleur de la LED de notification de la barre."
+        },
         "sound": {
           "name": "Son",
           "description": "Son joué avec le message."

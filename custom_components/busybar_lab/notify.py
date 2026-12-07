@@ -1,7 +1,9 @@
 """Notify entity for BUSY Bar Lab."""
 
 import logging
+from typing import Any
 
+from busylib import AsyncBusyBar
 from busylib.exceptions import BusyBarError
 from busylib.features import notification
 
@@ -72,6 +74,7 @@ class BusyBarLabNotify(NotifyEntity):
         title_color: RGB = TITLE_COLOR,
         font: str = MESSAGE_FONT,
         background_color: RGB | None = None,
+        led_color: RGB | None = None,
         sound: str | None = None,
         duration: int | None = None,
         priority: int = notification.PRIORITY_DEFAULT,
@@ -92,7 +95,7 @@ class BusyBarLabNotify(NotifyEntity):
             await self._async_ensure_icon(icon, icon_color, icon_mode) if icon else None
         )
         try:
-            await notification.notify(
+            await _async_draw(
                 self._data.client,
                 line_1,
                 line_2=line_2,
@@ -102,10 +105,10 @@ class BusyBarLabNotify(NotifyEntity):
                 line_1_color=line_1_color,
                 line_2_color=line_2_color,
                 background_color=background_color,
+                led_color=led_color,
                 sound=sound,
                 duration=duration,
                 priority=priority,
-                application_name=APPLICATION_NAME,
             )
         except ValueError as err:
             raise ServiceValidationError(
@@ -165,3 +168,44 @@ class BusyBarLabNotify(NotifyEntity):
 
 def _render(icon: str, color: RGB, mode: str) -> bytes:
     return render_png(icon, color, size=ICON_SIZE, mode=mode)
+
+
+async def _async_draw(
+    client: AsyncBusyBar,
+    line_1: str,
+    *,
+    icon: str | None,
+    led_color: RGB | None,
+    sound: str | None,
+    **layout: Any,
+) -> None:
+    """Same steps as busylib's notify(), plus the LED color it does not pass on."""
+    resolved_icon = (
+        await notification.resolve_icon(client, icon, application_name=APPLICATION_NAME)
+        if icon
+        else None
+    )
+    playable = (
+        await notification.resolve_sound(
+            client, sound, application_name=APPLICATION_NAME
+        )
+        if sound
+        else None
+    )
+    elements = notification.build_notification(
+        line_1,
+        icon=resolved_icon,
+        application_name=APPLICATION_NAME,
+        device_api_version=client.device_api_version,
+        **layout,
+    )
+    if led_color is not None:
+        r, g, b = led_color
+        elements.led_notification_color = f"#{r:02X}{g:02X}{b:02X}FF"
+    await client.display_draw(elements, application_name=APPLICATION_NAME)
+    if playable is not None:
+        await client.audio_play(
+            stock_path=None if playable.is_upload else playable.reference,
+            path=playable.reference if playable.is_upload else None,
+            application_name=APPLICATION_NAME,
+        )

@@ -9,6 +9,8 @@ from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
 
+from busylib.features.notification import StockIcon
+
 from homeassistant.config_entries import SOURCE_USER
 from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
@@ -38,6 +40,9 @@ def client() -> MagicMock:
         )
     )
     mock.assets_upload = AsyncMock()
+    mock.display_draw = AsyncMock()
+    mock.audio_play = AsyncMock()
+    mock.device_api_version = None
     mock.display_clear = AsyncMock()
     return mock
 
@@ -52,8 +57,9 @@ async def test_flow_and_actions(
             return_value=client,
         ),
         patch(
-            "custom_components.busybar_lab.notify.notification.notify", new=AsyncMock()
-        ) as notify,
+            "custom_components.busybar_lab.notify.notification.resolve_icon",
+            new=AsyncMock(side_effect=lambda _c, ref, **_: StockIcon(ref, 16, None)),
+        ) as resolve_icon,
     ):
         result = await hass.config_entries.flow.async_init(
             DOMAIN, context={"source": SOURCE_USER}
@@ -77,12 +83,15 @@ async def test_flow_and_actions(
             {"entity_id": entity_id, "title": "Lessive", "message": "Terminée"},
             blocking=True,
         )
-        assert notify.await_args.args[1] == "Lessive"
-        assert notify.await_args.kwargs["line_2"] == "Terminee"  # accents stripped
-        assert notify.await_args.kwargs["icon"] is None
-        assert notify.await_args.kwargs["line_1_font"] == "small"
-        assert notify.await_args.kwargs["line_2_font"] == "condensed"
-        assert notify.await_args.kwargs["line_1_color"] == (158, 158, 158)
+        drawn = client.display_draw.await_args.args[0]
+        title, text = drawn.elements
+        assert (title.text, title.font, title.color) == (
+            "Lessive",
+            "small",
+            "#9E9E9EFF",
+        )
+        assert (text.text, text.font) == ("Terminee", "condensed")  # accents stripped
+        assert drawn.led_notification_color is None
 
         await hass.services.async_call(
             DOMAIN,
@@ -94,14 +103,20 @@ async def test_flow_and_actions(
                 "icon_color": [255, 152, 0],
                 "icon_mode": "blend",
                 "priority": 91,
+                "led_color": [255, 0, 0],
             },
             blocking=True,
         )
-        kwargs = notify.await_args.kwargs
-        assert kwargs["icon"] == "home_assistant_lab/door-open_ff9800_blend"
-        assert kwargs["priority"] == 91
-        assert kwargs["line_1_font"] == "condensed"
-        assert kwargs["line_2_font"] is None
+        assert (
+            resolve_icon.await_args.args[1]
+            == "home_assistant_lab/door-open_ff9800_blend"
+        )
+        drawn = client.display_draw.await_args.args[0]
+        image, text = drawn.elements
+        assert image.type == "image"
+        assert (text.text, text.font) == ("Porte ouverte", "condensed")
+        assert drawn.priority == 91
+        assert drawn.led_notification_color == "#FF0000FF"
         app, filename, png = client.assets_upload.await_args.args
         assert (app, filename) == ("home_assistant_lab", "door-open_ff9800_blend.png")
         assert png.startswith(b"\x89PNG")
