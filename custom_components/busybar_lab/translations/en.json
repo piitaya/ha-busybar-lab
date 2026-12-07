@@ -44,21 +44,9 @@
           "name": "Icon color",
           "description": "Color of the icon."
         },
-        "font": {
-          "name": "Font",
-          "description": "Font of the message."
-        },
-        "text_color": {
-          "name": "Message color",
-          "description": "Color of the message."
-        },
         "title_color": {
           "name": "Title color",
           "description": "Color of the title."
-        },
-        "background_color": {
-          "name": "Background color",
-          "description": "Color behind the text and icon."
         },
         "led_color": {
           "name": "LED color",
@@ -80,16 +68,6 @@
           "name": "Icon mode",
           "description": "How the icon edges are drawn."
         }
-      },
-      "sections": {
-        "appearance": {
-          "name": "Appearance",
-          "description": "Colors and font."
-        },
-        "advanced": {
-          "name": "Advanced",
-          "description": "Sound, duration, priority and icon rendering."
-        }
       }
     },
     "clear": {
@@ -98,17 +76,6 @@
     }
   },
   "selector": {
-    "font": {
-      "options": {
-        "tiny": "Tiny",
-        "small": "Small",
-        "normal": "Normal",
-        "condensed": "Condensed",
-        "bold": "Bold",
-        "large": "Large",
-        "extra_large": "Extra large"
-      }
-    },
     "sound": {
       "options": {
         "event": "Event",

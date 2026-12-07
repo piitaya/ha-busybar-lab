@@ -7,9 +7,7 @@ from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers import config_validation as cv, service
 
 from .const import (
-    ATTR_BACKGROUND_COLOR,
     ATTR_DURATION,
-    ATTR_FONT,
     ATTR_ICON,
     ATTR_ICON_COLOR,
     ATTR_ICON_MODE,
@@ -17,11 +15,9 @@ from .const import (
     ATTR_MESSAGE,
     ATTR_PRIORITY,
     ATTR_SOUND,
-    ATTR_TEXT_COLOR,
     ATTR_TITLE,
     ATTR_TITLE_COLOR,
     DOMAIN,
-    FONTS,
     ICON_MODES,
     SERVICE_CLEAR,
     SERVICE_SEND_MESSAGE,
@@ -37,10 +33,7 @@ SEND_MESSAGE_SCHEMA = cv.make_entity_service_schema(
         probatio.Optional(ATTR_TITLE): cv.string,
         probatio.Optional(ATTR_ICON): cv.icon,
         probatio.Optional(ATTR_ICON_COLOR): RGB_COLOR,
-        probatio.Optional(ATTR_TEXT_COLOR): RGB_COLOR,
         probatio.Optional(ATTR_TITLE_COLOR): RGB_COLOR,
-        probatio.Optional(ATTR_FONT): probatio.In(FONTS),
-        probatio.Optional(ATTR_BACKGROUND_COLOR): RGB_COLOR,
         probatio.Optional(ATTR_LED_COLOR): RGB_COLOR,
         probatio.Optional(ATTR_SOUND): cv.string,
         probatio.Optional(ATTR_DURATION): probatio.All(

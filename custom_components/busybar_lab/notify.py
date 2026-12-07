@@ -70,10 +70,7 @@ class BusyBarLabNotify(NotifyEntity):
         title: str | None = None,
         icon: str | None = None,
         icon_color: RGB = (255, 255, 255),
-        text_color: RGB | None = None,
         title_color: RGB = TITLE_COLOR,
-        font: str = MESSAGE_FONT,
-        background_color: RGB | None = None,
         led_color: RGB | None = None,
         sound: str | None = None,
         duration: int | None = None,
@@ -85,12 +82,12 @@ class BusyBarLabNotify(NotifyEntity):
         title = strip_accents(title) if title else None
         if title:
             line_1, line_2 = title, message
-            line_1_font, line_2_font = TITLE_FONT, font
-            line_1_color, line_2_color = title_color, text_color
+            line_1_font, line_2_font = TITLE_FONT, MESSAGE_FONT
+            line_1_color, line_2_color = title_color, None
         else:
             line_1, line_2 = message, None
-            line_1_font, line_2_font = font, None
-            line_1_color, line_2_color = text_color, None
+            line_1_font, line_2_font = MESSAGE_FONT, None
+            line_1_color, line_2_color = None, None
         icon_ref = (
             await self._async_ensure_icon(icon, icon_color, icon_mode) if icon else None
         )
@@ -104,7 +101,6 @@ class BusyBarLabNotify(NotifyEntity):
                 line_2_font=line_2_font,
                 line_1_color=line_1_color,
                 line_2_color=line_2_color,
-                background_color=background_color,
                 led_color=led_color,
                 sound=sound,
                 duration=duration,

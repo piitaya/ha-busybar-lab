@@ -7,7 +7,7 @@ Experimental Home Assistant integration to show notifications with MDI icons on 
 ## What it adds
 
 - A `notify` entity per bar. `notify.send_message` puts the title on line 1 and the message on line 2.
-- `busybar_lab.send_message`: same target, plus `icon` (any `mdi:` icon), `icon_color`, `font`, `text_color`, `title_color`, `background_color`, `led_color`, `sound`, `duration`, `priority` and `icon_mode`.
+- `busybar_lab.send_message`: same target, plus `icon` (any `mdi:` icon), `icon_color`, `title_color`, `led_color`, `sound`, `duration`, `priority` and `icon_mode`.
 
 With a title, the title uses `small` in gray and the message `condensed`. A message alone uses `condensed`. Accented Latin letters are replaced with their base letter, since the bar's fonts don't draw them.
 - `busybar_lab.clear`: removes what this integration drew.

@@ -82,8 +82,18 @@ async def test_flow_and_actions(
         integration = await async_get_integration(hass, DOMAIN)
         services = await hass.async_add_executor_job(_load_services_file, integration)
         fields = services["send_message"]["fields"]
-        assert list(fields) == ["message", "title", "icon", "appearance", "advanced"]
-        assert "led_color" in fields["appearance"]["fields"]
+        assert list(fields) == [
+            "message",
+            "title",
+            "icon",
+            "icon_color",
+            "title_color",
+            "led_color",
+            "sound",
+            "duration",
+            "priority",
+            "icon_mode",
+        ]
 
         await hass.services.async_call(
             "notify",

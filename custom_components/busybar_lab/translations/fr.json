@@ -44,21 +44,9 @@
           "name": "Couleur de l'icône",
           "description": "Couleur de l'icône."
         },
-        "font": {
-          "name": "Police",
-          "description": "Police du message."
-        },
-        "text_color": {
-          "name": "Couleur du message",
-          "description": "Couleur du message."
-        },
         "title_color": {
           "name": "Couleur du titre",
           "description": "Couleur du titre."
-        },
-        "background_color": {
-          "name": "Couleur de fond",
-          "description": "Couleur derrière le texte et l'icône."
         },
         "led_color": {
           "name": "Couleur de la LED",
@@ -80,16 +68,6 @@
           "name": "Mode d'icône",
           "description": "Façon de dessiner les bords de l'icône."
         }
-      },
-      "sections": {
-        "appearance": {
-          "name": "Apparence",
-          "description": "Couleurs et police."
-        },
-        "advanced": {
-          "name": "Avancé",
-          "description": "Son, durée, priorité et rendu de l'icône."
-        }
       }
     },
     "clear": {
@@ -98,17 +76,6 @@
     }
   },
   "selector": {
-    "font": {
-      "options": {
-        "tiny": "Minuscule",
-        "small": "Petite",
-        "normal": "Normale",
-        "condensed": "Condensée",
-        "bold": "Grasse",
-        "large": "Grande",
-        "extra_large": "Très grande"
-      }
-    },
     "sound": {
       "options": {
         "event": "Événement",
