@@ -32,6 +32,10 @@ python scripts/build_mdi.py <@mdi/svg package dir> <frontend repo dir> custom_co
 
 `icon_mode` is there to test the firmware: `alpha` keeps the edges in the alpha channel, `blend` mixes the color with black and stays opaque.
 
+## Brand icon
+
+`brand/` holds the integration icon (Home Assistant 2026.12 serves brand images from custom integrations). It's a 16×16 LED matrix drawing `mdi:flask-empty` with the same renderer. Rebuild with `python scripts/build_brand.py`.
+
 ## Install
 
 Copy `custom_components/busybar_lab` to your config folder, or add this repository to HACS as a custom repository. Requires Home Assistant 2026.12 or later.
