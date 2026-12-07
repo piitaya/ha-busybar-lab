@@ -14,6 +14,7 @@ from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from . import LabConfigEntry, LabData
 from .const import APPLICATION_NAME, DOMAIN, ICON_SIZE
 from .mdi_render import render_png
+from .text import strip_accents
 
 _LOGGER = logging.getLogger(__name__)
 PARALLEL_UPDATES = 1
@@ -68,6 +69,8 @@ class BusyBarLabNotify(NotifyEntity):
         icon_mode: str = "alpha",
     ) -> None:
         """Draw a notification, uploading the icon first if needed."""
+        message = strip_accents(message)
+        title = strip_accents(title) if title else None
         line_1, line_2 = (title, message) if title else (message, None)
         icon_ref = (
             await self._async_ensure_icon(icon, icon_color, icon_mode) if icon else None

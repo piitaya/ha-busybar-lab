@@ -66,7 +66,7 @@ async def test_flow_and_actions(
             blocking=True,
         )
         assert notify.await_args.args[1] == "Lessive"
-        assert notify.await_args.kwargs["line_2"] == "Terminée"
+        assert notify.await_args.kwargs["line_2"] == "Terminee"  # accents stripped
         assert notify.await_args.kwargs["icon"] is None
 
         await hass.services.async_call(
