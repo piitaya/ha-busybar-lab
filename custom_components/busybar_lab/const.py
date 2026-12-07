@@ -15,6 +15,8 @@ ATTR_MESSAGE = "message"
 ATTR_ICON = "icon"
 ATTR_ICON_COLOR = "icon_color"
 ATTR_TEXT_COLOR = "text_color"
+ATTR_TITLE_COLOR = "title_color"
+ATTR_FONT = "font"
 ATTR_BACKGROUND_COLOR = "background_color"
 ATTR_SOUND = "sound"
 ATTR_DURATION = "duration"
@@ -22,4 +24,10 @@ ATTR_PRIORITY = "priority"
 ATTR_ICON_MODE = "icon_mode"
 
 ICON_MODES = ["alpha", "blend"]
+
+# Title stays small and dimmed, the message gets the larger font.
+TITLE_FONT = "small"
+TITLE_COLOR = (158, 158, 158)
+MESSAGE_FONT = "bold"
+FONTS = ["tiny", "small", "normal", "condensed", "bold", "large", "extra_large"]
 SOUNDS = ["event", "reminder", "volume"]

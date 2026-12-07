@@ -12,7 +12,14 @@ from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
 from . import LabConfigEntry, LabData
-from .const import APPLICATION_NAME, DOMAIN, ICON_SIZE
+from .const import (
+    APPLICATION_NAME,
+    DOMAIN,
+    ICON_SIZE,
+    MESSAGE_FONT,
+    TITLE_COLOR,
+    TITLE_FONT,
+)
 from .mdi_render import render_png
 from .text import strip_accents
 
@@ -62,6 +69,8 @@ class BusyBarLabNotify(NotifyEntity):
         icon: str | None = None,
         icon_color: RGB = (255, 255, 255),
         text_color: RGB | None = None,
+        title_color: RGB = TITLE_COLOR,
+        font: str = MESSAGE_FONT,
         background_color: RGB | None = None,
         sound: str | None = None,
         duration: int | None = None,
@@ -71,7 +80,14 @@ class BusyBarLabNotify(NotifyEntity):
         """Draw a notification, uploading the icon first if needed."""
         message = strip_accents(message)
         title = strip_accents(title) if title else None
-        line_1, line_2 = (title, message) if title else (message, None)
+        if title:
+            line_1, line_2 = title, message
+            line_1_font, line_2_font = TITLE_FONT, font
+            line_1_color, line_2_color = title_color, text_color
+        else:
+            line_1, line_2 = message, None
+            line_1_font, line_2_font = font, None
+            line_1_color, line_2_color = text_color, None
         icon_ref = (
             await self._async_ensure_icon(icon, icon_color, icon_mode) if icon else None
         )
@@ -81,8 +97,10 @@ class BusyBarLabNotify(NotifyEntity):
                 line_1,
                 line_2=line_2,
                 icon=icon_ref,
-                line_1_color=text_color,
-                line_2_color=text_color,
+                line_1_font=line_1_font,
+                line_2_font=line_2_font,
+                line_1_color=line_1_color,
+                line_2_color=line_2_color,
                 background_color=background_color,
                 sound=sound,
                 duration=duration,

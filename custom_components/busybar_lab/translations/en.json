@@ -3,11 +3,15 @@
     "step": {
       "user": {
         "description": "Pairs the bar with a dedicated token, separate from the BUSY Bar integration.",
-        "data": { "host": "Host" }
+        "data": {
+          "host": "Host"
+        }
       },
       "key": {
         "description": "The bar requires an API key.",
-        "data": { "api_key": "API key" }
+        "data": {
+          "api_key": "API key"
+        }
       }
     },
     "error": {
@@ -24,16 +28,54 @@
       "name": "Send message",
       "description": "Shows a message on the bar with an optional MDI icon.",
       "fields": {
-        "message": { "name": "Message", "description": "Text to show. Goes on line 2 when a title is set." },
-        "title": { "name": "Title", "description": "Optional first line." },
-        "icon": { "name": "Icon", "description": "MDI icon shown on the left, rendered at 16 px." },
-        "icon_color": { "name": "Icon color", "description": "Defaults to white." },
-        "text_color": { "name": "Text color", "description": "Color of both lines." },
-        "background_color": { "name": "Background color", "description": "Needs firmware 24.3.0 or later." },
-        "sound": { "name": "Sound", "description": "Built-in sound name, or any sound file on the bar." },
-        "duration": { "name": "Duration", "description": "Passed as is to the firmware element timeout." },
-        "priority": { "name": "Priority", "description": "1 to 100. Above a running Busy session, use 91 or more." },
-        "icon_mode": { "name": "Icon mode", "description": "alpha: edges in the PNG alpha channel. blend: color mixed with black, fully opaque." }
+        "message": {
+          "name": "Message",
+          "description": "Text to show. Goes on line 2 when a title is set."
+        },
+        "title": {
+          "name": "Title",
+          "description": "Optional first line."
+        },
+        "icon": {
+          "name": "Icon",
+          "description": "MDI icon shown on the left, rendered at 16 px."
+        },
+        "icon_color": {
+          "name": "Icon color",
+          "description": "Defaults to white."
+        },
+        "font": {
+          "name": "Font",
+          "description": "Font of the message. The title always uses small. Two lines accept tiny to bold; large and extra_large only fit a single line."
+        },
+        "text_color": {
+          "name": "Text color",
+          "description": "Color of the message."
+        },
+        "title_color": {
+          "name": "Title color",
+          "description": "Defaults to gray."
+        },
+        "background_color": {
+          "name": "Background color",
+          "description": "Needs firmware 24.3.0 or later."
+        },
+        "sound": {
+          "name": "Sound",
+          "description": "Built-in sound name, or any sound file on the bar."
+        },
+        "duration": {
+          "name": "Duration",
+          "description": "Passed as is to the firmware element timeout."
+        },
+        "priority": {
+          "name": "Priority",
+          "description": "1 to 100. Above a running Busy session, use 91 or more."
+        },
+        "icon_mode": {
+          "name": "Icon mode",
+          "description": "alpha: edges in the PNG alpha channel. blend: color mixed with black, fully opaque."
+        }
       }
     },
     "clear": {

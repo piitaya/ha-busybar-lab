@@ -22,7 +22,24 @@ send_message:
       required: false
       selector:
         color_rgb:
+    font:
+      required: false
+      default: bold
+      selector:
+        select:
+          options:
+            - tiny
+            - small
+            - normal
+            - condensed
+            - bold
+            - large
+            - extra_large
     text_color:
+      required: false
+      selector:
+        color_rgb:
+    title_color:
       required: false
       selector:
         color_rgb:

@@ -3,11 +3,15 @@
     "step": {
       "user": {
         "description": "Appaire la barre avec un token dédié, séparé de l'intégration BUSY Bar.",
-        "data": { "host": "Hôte" }
+        "data": {
+          "host": "Hôte"
+        }
       },
       "key": {
         "description": "La barre demande une clé d'API.",
-        "data": { "api_key": "Clé d'API" }
+        "data": {
+          "api_key": "Clé d'API"
+        }
       }
     },
     "error": {
@@ -24,16 +28,54 @@
       "name": "Envoyer un message",
       "description": "Affiche un message sur la barre avec une icône MDI facultative.",
       "fields": {
-        "message": { "name": "Message", "description": "Texte à afficher. Passe en ligne 2 si un titre est défini." },
-        "title": { "name": "Titre", "description": "Première ligne facultative." },
-        "icon": { "name": "Icône", "description": "Icône MDI affichée à gauche, rendue en 16 px." },
-        "icon_color": { "name": "Couleur de l'icône", "description": "Blanc par défaut." },
-        "text_color": { "name": "Couleur du texte", "description": "Couleur des deux lignes." },
-        "background_color": { "name": "Couleur de fond", "description": "Nécessite le firmware 24.3.0 ou plus récent." },
-        "sound": { "name": "Son", "description": "Nom d'un son intégré, ou n'importe quel fichier son présent sur la barre." },
-        "duration": { "name": "Durée", "description": "Transmise telle quelle au timeout de l'élément côté firmware." },
-        "priority": { "name": "Priorité", "description": "De 1 à 100. Pour passer devant une session Busy en cours, mettre 91 ou plus." },
-        "icon_mode": { "name": "Mode d'icône", "description": "alpha : bords dans le canal alpha du PNG. blend : couleur mélangée au noir, totalement opaque." }
+        "message": {
+          "name": "Message",
+          "description": "Texte à afficher. Passe en ligne 2 si un titre est défini."
+        },
+        "title": {
+          "name": "Titre",
+          "description": "Première ligne facultative."
+        },
+        "icon": {
+          "name": "Icône",
+          "description": "Icône MDI affichée à gauche, rendue en 16 px."
+        },
+        "icon_color": {
+          "name": "Couleur de l'icône",
+          "description": "Blanc par défaut."
+        },
+        "font": {
+          "name": "Police",
+          "description": "Police du message. Le titre est toujours en small. Sur deux lignes, de tiny à bold ; large et extra_large ne tiennent que sur une seule ligne."
+        },
+        "text_color": {
+          "name": "Couleur du texte",
+          "description": "Couleur du message."
+        },
+        "title_color": {
+          "name": "Couleur du titre",
+          "description": "Gris par défaut."
+        },
+        "background_color": {
+          "name": "Couleur de fond",
+          "description": "Nécessite le firmware 24.3.0 ou plus récent."
+        },
+        "sound": {
+          "name": "Son",
+          "description": "Nom d'un son intégré, ou n'importe quel fichier son présent sur la barre."
+        },
+        "duration": {
+          "name": "Durée",
+          "description": "Transmise telle quelle au timeout de l'élément côté firmware."
+        },
+        "priority": {
+          "name": "Priorité",
+          "description": "De 1 à 100. Pour passer devant une session Busy en cours, mettre 91 ou plus."
+        },
+        "icon_mode": {
+          "name": "Mode d'icône",
+          "description": "alpha : bords dans le canal alpha du PNG. blend : couleur mélangée au noir, totalement opaque."
+        }
       }
     },
     "clear": {
