@@ -16,7 +16,6 @@ from .const import (
     ATTR_PRIORITY,
     ATTR_SOUND,
     ATTR_TITLE,
-    ATTR_TITLE_COLOR,
     DOMAIN,
     ICON_MODES,
     SERVICE_CLEAR,
@@ -33,7 +32,6 @@ SEND_MESSAGE_SCHEMA = cv.make_entity_service_schema(
         probatio.Optional(ATTR_TITLE): cv.string,
         probatio.Optional(ATTR_ICON): cv.icon,
         probatio.Optional(ATTR_ICON_COLOR): RGB_COLOR,
-        probatio.Optional(ATTR_TITLE_COLOR): RGB_COLOR,
         probatio.Optional(ATTR_LED_COLOR): RGB_COLOR,
         probatio.Optional(ATTR_SOUND): cv.string,
         probatio.Optional(ATTR_DURATION): probatio.All(

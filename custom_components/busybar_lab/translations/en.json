@@ -44,10 +44,6 @@
           "name": "Icon color",
           "description": "Color of the icon."
         },
-        "title_color": {
-          "name": "Title color",
-          "description": "Color of the title."
-        },
         "led_color": {
           "name": "LED color",
           "description": "Color of the bar's notification LED."

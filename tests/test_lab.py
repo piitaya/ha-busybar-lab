@@ -87,7 +87,6 @@ async def test_flow_and_actions(
             "title",
             "icon",
             "icon_color",
-            "title_color",
             "led_color",
             "sound",
             "duration",

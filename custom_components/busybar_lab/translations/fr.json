@@ -44,10 +44,6 @@
           "name": "Couleur de l'icône",
           "description": "Couleur de l'icône."
         },
-        "title_color": {
-          "name": "Couleur du titre",
-          "description": "Couleur du titre."
-        },
         "led_color": {
           "name": "Couleur de la LED",
           "description": "Couleur de la LED de notification de la barre."

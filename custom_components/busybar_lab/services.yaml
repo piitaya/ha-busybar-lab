@@ -22,10 +22,6 @@ send_message:
       required: false
       selector:
         color_rgb:
-    title_color:
-      required: false
-      selector:
-        color_rgb:
     led_color:
       required: false
       selector:

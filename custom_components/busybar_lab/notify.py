@@ -70,7 +70,6 @@ class BusyBarLabNotify(NotifyEntity):
         title: str | None = None,
         icon: str | None = None,
         icon_color: RGB = (255, 255, 255),
-        title_color: RGB = TITLE_COLOR,
         led_color: RGB | None = None,
         sound: str | None = None,
         duration: int | None = None,
@@ -83,7 +82,7 @@ class BusyBarLabNotify(NotifyEntity):
         if title:
             line_1, line_2 = title, message
             line_1_font, line_2_font = TITLE_FONT, MESSAGE_FONT
-            line_1_color, line_2_color = title_color, None
+            line_1_color, line_2_color = TITLE_COLOR, None
         else:
             line_1, line_2 = message, None
             line_1_font, line_2_font = MESSAGE_FONT, None
