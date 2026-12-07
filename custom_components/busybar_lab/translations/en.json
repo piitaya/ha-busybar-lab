@@ -26,61 +26,61 @@
   "services": {
     "send_message": {
       "name": "Send message",
-      "description": "Shows a message on the bar with an optional MDI icon.",
+      "description": "Shows a message on the BUSY Bar.",
       "fields": {
         "message": {
           "name": "Message",
-          "description": "Text to show. Goes on line 2 when a title is set."
+          "description": "Text to show."
         },
         "title": {
           "name": "Title",
-          "description": "Optional first line."
+          "description": "Line shown above the message."
         },
         "icon": {
           "name": "Icon",
-          "description": "MDI icon shown on the left, rendered at 16 px."
+          "description": "Icon shown left of the text."
         },
         "icon_color": {
           "name": "Icon color",
-          "description": "Defaults to white."
+          "description": "Color of the icon."
         },
         "font": {
           "name": "Font",
-          "description": "Font of the message. The title always uses small. Two lines accept tiny to bold; large and extra_large only fit a single line."
+          "description": "Font of the message."
         },
         "text_color": {
-          "name": "Text color",
+          "name": "Message color",
           "description": "Color of the message."
         },
         "title_color": {
           "name": "Title color",
-          "description": "Defaults to gray."
+          "description": "Color of the title."
         },
         "background_color": {
           "name": "Background color",
-          "description": "Needs firmware 24.3.0 or later."
+          "description": "Color behind the text and icon."
         },
         "sound": {
           "name": "Sound",
-          "description": "Built-in sound name, or any sound file on the bar."
+          "description": "Sound played with the message."
         },
         "duration": {
           "name": "Duration",
-          "description": "Passed as is to the firmware element timeout."
+          "description": "How long the message stays on the bar."
         },
         "priority": {
           "name": "Priority",
-          "description": "1 to 100. Above a running Busy session, use 91 or more."
+          "description": "A message with a higher priority shows over the others."
         },
         "icon_mode": {
           "name": "Icon mode",
-          "description": "alpha: edges in the PNG alpha channel. blend: color mixed with black, fully opaque."
+          "description": "How the icon edges are drawn."
         }
       }
     },
     "clear": {
       "name": "Clear",
-      "description": "Removes what this integration drew on the bar."
+      "description": "Removes the messages shown by this integration."
     }
   },
   "selector": {

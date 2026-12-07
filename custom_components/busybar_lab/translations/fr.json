@@ -26,61 +26,61 @@
   "services": {
     "send_message": {
       "name": "Envoyer un message",
-      "description": "Affiche un message sur la barre avec une icône MDI facultative.",
+      "description": "Affiche un message sur la BUSY Bar.",
       "fields": {
         "message": {
           "name": "Message",
-          "description": "Texte à afficher. Passe en ligne 2 si un titre est défini."
+          "description": "Texte à afficher."
         },
         "title": {
           "name": "Titre",
-          "description": "Première ligne facultative."
+          "description": "Ligne affichée au-dessus du message."
         },
         "icon": {
           "name": "Icône",
-          "description": "Icône MDI affichée à gauche, rendue en 16 px."
+          "description": "Icône affichée à gauche du texte."
         },
         "icon_color": {
           "name": "Couleur de l'icône",
-          "description": "Blanc par défaut."
+          "description": "Couleur de l'icône."
         },
         "font": {
           "name": "Police",
-          "description": "Police du message. Le titre est toujours en small. Sur deux lignes, de tiny à bold ; large et extra_large ne tiennent que sur une seule ligne."
+          "description": "Police du message."
         },
         "text_color": {
-          "name": "Couleur du texte",
+          "name": "Couleur du message",
           "description": "Couleur du message."
         },
         "title_color": {
           "name": "Couleur du titre",
-          "description": "Gris par défaut."
+          "description": "Couleur du titre."
         },
         "background_color": {
           "name": "Couleur de fond",
-          "description": "Nécessite le firmware 24.3.0 ou plus récent."
+          "description": "Couleur derrière le texte et l'icône."
         },
         "sound": {
           "name": "Son",
-          "description": "Nom d'un son intégré, ou n'importe quel fichier son présent sur la barre."
+          "description": "Son joué avec le message."
         },
         "duration": {
           "name": "Durée",
-          "description": "Transmise telle quelle au timeout de l'élément côté firmware."
+          "description": "Durée d'affichage du message sur la barre."
         },
         "priority": {
           "name": "Priorité",
-          "description": "De 1 à 100. Pour passer devant une session Busy en cours, mettre 91 ou plus."
+          "description": "Un message plus prioritaire s'affiche par-dessus les autres."
         },
         "icon_mode": {
           "name": "Mode d'icône",
-          "description": "alpha : bords dans le canal alpha du PNG. blend : couleur mélangée au noir, totalement opaque."
+          "description": "Façon de dessiner les bords de l'icône."
         }
       }
     },
     "clear": {
       "name": "Effacer",
-      "description": "Retire ce que cette intégration a affiché sur la barre."
+      "description": "Retire les messages affichés par cette intégration."
     }
   },
   "selector": {
