@@ -36,7 +36,7 @@ python scripts/build_mdi.py <@mdi/svg package dir> <frontend repo dir> custom_co
 
 ## Brand icon
 
-`brand/` holds the integration icon (Home Assistant 2026.12 serves brand images from custom integrations). It's a 16×16 LED matrix drawing `mdi:flask-empty` with the same renderer. Rebuild with `python scripts/build_brand.py`.
+`brand/` holds the integration icon (Home Assistant 2026.12 serves brand images from custom integrations). It draws `mdi:flask-empty` with red liquid, using the same renderer. Rebuild with `python scripts/build_brand.py`.
 
 ## Install
 
