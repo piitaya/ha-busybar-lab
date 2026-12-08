@@ -30,7 +30,6 @@ send_message:
       required: false
       selector:
         select:
-          custom_value: true
           options:
             - event
             - reminder
