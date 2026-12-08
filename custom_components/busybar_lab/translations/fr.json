@@ -46,7 +46,7 @@
         },
         "led_color": {
           "name": "Couleur de la LED",
-          "description": "Couleur de la LED de notification de la barre."
+          "description": "Couleur de la LED, qui clignote à l'affichage du message."
         },
         "sound": {
           "name": "Son",
@@ -59,10 +59,6 @@
         "priority": {
           "name": "Priorité",
           "description": "Un message plus prioritaire s'affiche par-dessus les autres."
-        },
-        "icon_mode": {
-          "name": "Mode d'icône",
-          "description": "Façon de dessiner les bords de l'icône."
         }
       }
     },
@@ -77,12 +73,6 @@
         "event": "Événement",
         "reminder": "Rappel",
         "volume": "Changement de volume"
-      }
-    },
-    "icon_mode": {
-      "options": {
-        "alpha": "Bords transparents (alpha)",
-        "blend": "Bords mélangés au noir (blend)"
       }
     }
   },

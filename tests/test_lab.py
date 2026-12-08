@@ -91,7 +91,6 @@ async def test_flow_and_actions(
             "sound",
             "duration",
             "priority",
-            "icon_mode",
         ]
 
         await hass.services.async_call(
@@ -118,16 +117,12 @@ async def test_flow_and_actions(
                 "message": "Porte ouverte",
                 "icon": "mdi:door-open",
                 "icon_color": [255, 152, 0],
-                "icon_mode": "blend",
                 "priority": 91,
                 "led_color": [255, 0, 0],
             },
             blocking=True,
         )
-        assert (
-            resolve_icon.await_args.args[1]
-            == "home_assistant_lab/door-open_ff9800_blend"
-        )
+        assert resolve_icon.await_args.args[1] == "home_assistant_lab/door-open_ff9800"
         drawn = client.display_draw.await_args.args[0]
         image, text = drawn.elements
         assert image.type == "image"
@@ -135,7 +130,7 @@ async def test_flow_and_actions(
         assert drawn.priority == 91
         assert drawn.led_notification_color == "#FF0000FF"
         app, filename, png = client.assets_upload.await_args.args
-        assert (app, filename) == ("home_assistant_lab", "door-open_ff9800_blend.png")
+        assert (app, filename) == ("home_assistant_lab", "door-open_ff9800.png")
         assert png.startswith(b"\x89PNG")
 
         # Same icon again: no second upload.
@@ -147,7 +142,6 @@ async def test_flow_and_actions(
                 "message": "Encore",
                 "icon": "mdi:door-open",
                 "icon_color": [255, 152, 0],
-                "icon_mode": "blend",
             },
             blocking=True,
         )

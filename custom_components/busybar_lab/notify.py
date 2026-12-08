@@ -74,7 +74,6 @@ class BusyBarLabNotify(NotifyEntity):
         sound: str | None = None,
         duration: int | None = None,
         priority: int = notification.PRIORITY_DEFAULT,
-        icon_mode: str = "alpha",
     ) -> None:
         """Draw a notification, uploading the icon first if needed."""
         message = strip_accents(message)
@@ -87,9 +86,7 @@ class BusyBarLabNotify(NotifyEntity):
             line_1, line_2 = message, None
             line_1_font, line_2_font = MESSAGE_FONT, None
             line_1_color, line_2_color = None, None
-        icon_ref = (
-            await self._async_ensure_icon(icon, icon_color, icon_mode) if icon else None
-        )
+        icon_ref = await self._async_ensure_icon(icon, icon_color) if icon else None
         try:
             await _async_draw(
                 self._data.client,
@@ -129,16 +126,14 @@ class BusyBarLabNotify(NotifyEntity):
                 translation_placeholders={"error": str(err)},
             ) from err
 
-    async def _async_ensure_icon(self, icon: str, color: RGB, mode: str) -> str:
+    async def _async_ensure_icon(self, icon: str, color: RGB) -> str:
         """Render and upload the icon once, return the name the bar resolves."""
         name = icon.removeprefix("mdi:")
-        stem = f"{name}_{color[0]:02x}{color[1]:02x}{color[2]:02x}_{mode}"
+        stem = f"{name}_{color[0]:02x}{color[1]:02x}{color[2]:02x}"
         async with self._data.lock:
             if stem not in self._data.uploaded:
                 try:
-                    png = await self.hass.async_add_executor_job(
-                        _render, icon, color, mode
-                    )
+                    png = await self.hass.async_add_executor_job(_render, icon, color)
                 except KeyError as err:
                     raise ServiceValidationError(
                         translation_domain=DOMAIN,
@@ -161,8 +156,8 @@ class BusyBarLabNotify(NotifyEntity):
         return f"{APPLICATION_NAME}/{stem}"
 
 
-def _render(icon: str, color: RGB, mode: str) -> bytes:
-    return render_png(icon, color, size=ICON_SIZE, mode=mode)
+def _render(icon: str, color: RGB) -> bytes:
+    return render_png(icon, color, size=ICON_SIZE)
 
 
 async def _async_draw(

@@ -18,9 +18,7 @@ ATTR_LED_COLOR = "led_color"
 ATTR_SOUND = "sound"
 ATTR_DURATION = "duration"
 ATTR_PRIORITY = "priority"
-ATTR_ICON_MODE = "icon_mode"
 
-ICON_MODES = ["alpha", "blend"]
 
 # Title stays small and dimmed, the message gets the larger font.
 TITLE_FONT = "small"
